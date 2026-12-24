@@ -1,33 +1,59 @@
-# Dimensions Collide
+# Dimensions Collide: The RPG Game
 
-Dimensions Collide is a from-scratch Godot remake of an RPG that was first
-prototyped in RPG Maker MV. The remake exists so accessibility can be designed
-into the game from the beginning, especially for blind players using screen
-readers such as NVDA and JAWS.
+Dimensions Collide is a Godot 4.7 RPG about heroes from different dimensions
+who meet when their worlds collide. It is a from-scratch remake of an earlier
+RPG Maker MV prototype. Accessibility is part of the design, including screen
+reader support for blind players.
 
-## Current status
+## What is in the game now
 
-This repository now contains a small Godot 4 starter project:
+- Title screen with an intro video, main menu and story menu.
+- Season select. Season 1 is playable, and Season 2 opens the battle test.
+- Ported RPG Maker 2000/2003 maps, events, NPCs and item blocks.
+- Turn-based battles with a command bar in the style of RPG Maker XP.
+  The bar has Attack, Specials, Defend, Item and Escape.
+- Battle enemies, target selection, skills, items and battle music.
+- Dialogue boxes with character faces, a pause menu and a save menu.
+- Online menu with login, lobby and a dedicated server.
+- An accessibility manager with text-to-speech, typewriter text and
+  screen reader mode.
 
-- A main scene that can be opened and run in Godot.
-- A tiny keyboard-driven prototype room.
-- A global accessibility manager for spoken announcements.
-- Beginner docs for learning the project without needing prior Godot experience.
+## Requirements
 
-The first goal is not to build the whole RPG at once. The first goal is to make
-sure every new gameplay idea has an accessible way to be understood and played.
+Godot 4.7 (standard version, Forward Plus renderer).
 
-## Quick start
+## Open and run the game
 
-1. Install Godot 4 from the official Godot website.
+1. Install Godot 4.7 from the official Godot website.
 2. Open Godot and choose **Import**.
 3. Select this repository's `project.godot` file.
-4. Press **Run Project**.
-5. Use the arrow keys to move, **Space** or **Enter** to inspect, **H** for help,
-   and **Escape** to quit.
+4. Press **Run Project** (F5). The game starts at the title screen.
 
-If speech is not heard, check `docs/accessibility-first-design.md` for the first
-things to verify.
+## Controls
+
+- Arrow keys or W A S D: move in maps, move the menu cursor.
+- Shift: walk faster in maps.
+- Space: jump in maps, confirm in battle and menus.
+- Z or Enter: confirm, talk and inspect.
+- X or Escape: cancel or open the menu in maps.
+- Gamepads also work.
+
+## Project layout
+
+- `scenes/`: game scenes (title, menus, levels, battle, cutscenes, server).
+- `scripts/`: GDScript code (core, battle, levels, ui, server, net).
+- `assets/`: audio, sprites, tilesets, backgrounds and ported map data.
+- `tools/`: Python tools that convert the RPG Maker maps and events.
+- `docs/`: notes about the project.
+
+## Notes
+
+- The `.godot` cache folder is ignored by git. Godot builds it again when the
+  project opens.
+- A large 4K wallpaper video in the project folder is not on GitHub, because
+  GitHub does not accept files over 100 MB. The game does not use it.
+- Some battle sound effect warnings can show in the console. They do not stop
+  the game.
 
 ## Documentation
 
