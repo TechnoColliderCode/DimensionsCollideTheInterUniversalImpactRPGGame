@@ -1,0 +1,308 @@
+[gd_scene format=3 uid="uid://qu6564xy1p0k"]
+
+[ext_resource type="Script" uid="uid://r8e5n3gho5k2" path="res://scripts/levels/level_1.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://qq5031dvpkjr" path="res://assets/backgrounds/level1/house.png" id="2_bg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+
+[sub_resource type="RectangleShape2D" id="sh_pipe"]
+size = Vector2(159, 12)
+
+[sub_resource type="RectangleShape2D" id="sh_green_bed"]
+size = Vector2(49, 49)
+
+[sub_resource type="RectangleShape2D" id="sh_pink_bed"]
+size = Vector2(24.5, 44.5)
+
+[sub_resource type="RectangleShape2D" id="sh_mush_lamp"]
+size = Vector2(23, 29)
+
+[sub_resource type="RectangleShape2D" id="sh_bath_vanity"]
+size = Vector2(38, 43)
+
+[sub_resource type="RectangleShape2D" id="sh_bathtub"]
+size = Vector2(39, 161)
+
+[sub_resource type="RectangleShape2D" id="sh_dresser"]
+size = Vector2(36.5, 31.5)
+
+[sub_resource type="RectangleShape2D" id="sh_cabinet"]
+size = Vector2(19, 32)
+
+[sub_resource type="RectangleShape2D" id="sh_desk"]
+size = Vector2(125, 38.5)
+
+[sub_resource type="RectangleShape2D" id="sh_kitchen"]
+size = Vector2(93.5, 29.5)
+
+[sub_resource type="RectangleShape2D" id="sh_plant"]
+size = Vector2(36, 53)
+
+[sub_resource type="RectangleShape2D" id="sh_yellow_box"]
+size = Vector2(45, 50)
+
+[sub_resource type="RectangleShape2D" id="sh_star_lamp"]
+size = Vector2(21, 75.5)
+
+[sub_resource type="RectangleShape2D" id="sh_railing"]
+size = Vector2(78, 31)
+
+[sub_resource type="RectangleShape2D" id="sh_top_wall"]
+size = Vector2(307, 58)
+
+[sub_resource type="RectangleShape2D" id="sh_bath_left_wall"]
+size = Vector2(16, 46)
+
+[sub_resource type="RectangleShape2D" id="sh_bath_top_wall"]
+size = Vector2(90, 8)
+
+[sub_resource type="RectangleShape2D" id="sh_purple_wall"]
+size = Vector2(70, 75)
+
+[sub_resource type="RectangleShape2D" id="sh_right_wall"]
+size = Vector2(8, 86)
+
+[sub_resource type="RectangleShape2D" id="sh_void_left"]
+size = Vector2(55, 312)
+
+[sub_resource type="RectangleShape2D" id="sh_void_topleft"]
+size = Vector2(40, 140)
+
+[sub_resource type="RectangleShape2D" id="sh_void_right_upper"]
+size = Vector2(69, 142)
+
+[sub_resource type="RectangleShape2D" id="sh_void_right_upper2"]
+size = Vector2(30, 50)
+
+[sub_resource type="RectangleShape2D" id="sh_void_right_below"]
+size = Vector2(42, 64)
+
+[sub_resource type="RectangleShape2D" id="sh_void_bottomleft"]
+size = Vector2(134, 52)
+
+[sub_resource type="RectangleShape2D" id="sh_void_bottomright"]
+size = Vector2(212, 14)
+
+[sub_resource type="RectangleShape2D" id="sh_exit"]
+size = Vector2(42, 56)
+
+[node name="Level1" type="Node2D" unique_id=1309712695]
+script = ExtResource("1_script")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=79801213]
+position = Vector2(236, 157)
+texture = ExtResource("2_bg")
+metadata/_edit_lock_ = true
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=606901465]
+position = Vector2(230, 85)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1600515828]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1991654298]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1500672233]
+zoom = Vector2(3, 3)
+position_smoothing_enabled = true
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=652276970]
+
+[node name="Label" type="Label" parent="UILayer" unique_id=1795391362]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 600.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "Level 1 | Arrow Keys: Move | Q: Switch Char | ESC: Menu"
+
+[node name="CharLabel" type="Label" parent="UILayer" unique_id=1971368118]
+unique_name_in_owner = true
+offset_left = 10.0
+offset_top = 30.0
+offset_right = 400.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.3, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 14
+text = "Character: Mario"
+
+[node name="Collisions" type="Node2D" parent="." unique_id=1831227710]
+
+[node name="Furniture_pipe" type="StaticBody2D" parent="Collisions" unique_id=1000000001]
+position = Vector2(80, 56)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Furniture_pipe" unique_id=1000000002]
+position = Vector2(241.5, 10)
+shape = SubResource("sh_pipe")
+
+[node name="Furniture_green_bed" type="StaticBody2D" parent="Collisions" unique_id=1000000003]
+position = Vector2(136.5, 68)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Furniture_green_bed" unique_id=1000000004]
+shape = SubResource("sh_green_bed")
+
+[node name="Furniture_pink_bed" type="StaticBody2D" parent="Collisions" unique_id=1000000005]
+position = Vector2(192.5, 68)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Furniture_pink_bed" unique_id=1000000006]
+position = Vector2(-12.75, 14.25)
+shape = SubResource("sh_pink_bed")
+
+[node name="Furniture_mush_lamp" type="StaticBody2D" parent="Collisions" unique_id=1000000007]
+position = Vector2(161.5, 59.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Furniture_mush_lamp" unique_id=1000000008]
+shape = SubResource("sh_mush_lamp")
+
+[node name="Furniture_bath_vanity" type="StaticBody2D" parent="Collisions" unique_id=1000000009]
+position = Vector2(80, 172.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Furniture_bath_vanity" unique_id=1000000010]
+shape = SubResource("sh_bath_vanity")
+
+[node name="Furniture_bathtub" type="StaticBody2D" parent="Collisions" unique_id=1000000011]
+position = Vector2(80, 221.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Furniture_bathtub" unique_id=1000000012]
+position = Vector2(2.5, -42)
+shape = SubResource("sh_bathtub")
+
+[node name="Furniture_dresser" type="StaticBody2D" parent="Collisions" unique_id=1000000013]
+position = Vector2(166.5, 221.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Furniture_dresser" unique_id=1000000014]
+position = Vector2(12.75, -21.25)
+shape = SubResource("sh_dresser")
+
+[node name="Furniture_cabinet" type="StaticBody2D" parent="Collisions" unique_id=1000000015]
+position = Vector2(208, 219.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Furniture_cabinet" unique_id=1000000016]
+position = Vector2(-1.5, -19.5)
+shape = SubResource("sh_cabinet")
+
+[node name="Furniture_desk" type="StaticBody2D" parent="Collisions" unique_id=1000000017]
+position = Vector2(196.5, 292)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Furniture_desk" unique_id=1000000018]
+position = Vector2(0.5, 9.25)
+shape = SubResource("sh_desk")
+
+[node name="Furniture_kitchen" type="StaticBody2D" parent="Collisions" unique_id=1000000019]
+position = Vector2(366.5, 260.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Furniture_kitchen" unique_id=1000000020]
+position = Vector2(-38.25, -3.25)
+shape = SubResource("sh_kitchen")
+
+[node name="Furniture_plant" type="StaticBody2D" parent="Collisions" unique_id=1000000021]
+position = Vector2(421, 254.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Furniture_plant" unique_id=1000000022]
+position = Vector2(-10, 6.5)
+shape = SubResource("sh_plant")
+
+[node name="Furniture_yellow_box" type="StaticBody2D" parent="Collisions" unique_id=1000000023]
+position = Vector2(419.5, 168)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Furniture_yellow_box" unique_id=1000000024]
+shape = SubResource("sh_yellow_box")
+
+[node name="Furniture_star_lamp" type="StaticBody2D" parent="Collisions" unique_id=1000000025]
+position = Vector2(362, 132)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Furniture_star_lamp" unique_id=1000000026]
+position = Vector2(1.5, 125.75)
+shape = SubResource("sh_star_lamp")
+
+[node name="Furniture_railing" type="StaticBody2D" parent="Collisions" unique_id=1000000027]
+position = Vector2(203, 138)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Furniture_railing" unique_id=1000000028]
+position = Vector2(36, 24.5)
+shape = SubResource("sh_railing")
+
+[node name="Wall_top" type="StaticBody2D" parent="Collisions" unique_id=1000000029]
+position = Vector2(245, 22)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall_top" unique_id=1000000030]
+position = Vector2(3.5, 8)
+shape = SubResource("sh_top_wall")
+
+[node name="Wall_bath_left" type="StaticBody2D" parent="Collisions" unique_id=1000000031]
+position = Vector2(58.5, 202)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall_bath_left" unique_id=1000000032]
+position = Vector2(93.5, -9)
+shape = SubResource("sh_bath_left_wall")
+
+[node name="Wall_bath_top" type="StaticBody2D" parent="Collisions" unique_id=1000000033]
+position = Vector2(100, 145)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall_bath_top" unique_id=1000000034]
+shape = SubResource("sh_bath_top_wall")
+
+[node name="Wall_purple" type="StaticBody2D" parent="Collisions" unique_id=1000000035]
+position = Vector2(120, 113.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall_purple" unique_id=1000000036]
+position = Vector2(12, -15.5)
+shape = SubResource("sh_purple_wall")
+
+[node name="Wall_right" type="StaticBody2D" parent="Collisions" unique_id=1000000037]
+position = Vector2(399, 116)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall_right" unique_id=1000000038]
+position = Vector2(-127, 15)
+shape = SubResource("sh_right_wall")
+
+[node name="Void_left" type="StaticBody2D" parent="Collisions" unique_id=1000000039]
+position = Vector2(27.5, 157)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Void_left" unique_id=1000000040]
+shape = SubResource("sh_void_left")
+
+[node name="Void_topleft" type="StaticBody2D" parent="Collisions" unique_id=1000000041]
+position = Vector2(75, 71)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Void_topleft" unique_id=1000000042]
+shape = SubResource("sh_void_topleft")
+
+[node name="Void_right_upper" type="StaticBody2D" parent="Collisions" unique_id=1000000043]
+position = Vector2(437.5, 72)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Void_right_upper" unique_id=1000000044]
+shape = SubResource("sh_void_right_upper")
+
+[node name="Void_right_upper2" type="StaticBody2D" parent="Collisions" unique_id=1000000045]
+position = Vector2(457, 168)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Void_right_upper2" unique_id=1000000046]
+shape = SubResource("sh_void_right_upper2")
+
+[node name="Void_right_below" type="StaticBody2D" parent="Collisions" unique_id=1000000047]
+position = Vector2(451, 281)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Void_right_below" unique_id=1000000048]
+shape = SubResource("sh_void_right_below")
+
+[node name="Void_bottomleft" type="StaticBody2D" parent="Collisions" unique_id=1000000049]
+position = Vector2(67, 287)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Void_bottomleft" unique_id=1000000050]
+shape = SubResource("sh_void_bottomleft")
+
+[node name="Void_bottomright" type="StaticBody2D" parent="Collisions" unique_id=1000000051]
+position = Vector2(401, 299.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Void_bottomright" unique_id=1000000052]
+position = Vector2(-35, 6.5)
+shape = SubResource("sh_void_bottomright")
+
+[node name="Exit" type="Area2D" parent="Collisions" unique_id=1000000053]
+position = Vector2(451, 221)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Exit" unique_id=1000000054]
+position = Vector2(42, -1)
+shape = SubResource("sh_exit")

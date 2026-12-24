@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://p3hgk7bxx00d"
+path="res://.godot/imported/eclair 3.wav-bfc731445adc3043bf4975b5caf0ff44.sample"
+
+[deps]
+
+source_file="res://assets/port/battle/se/eclair 3.wav"
+dest_files=["res://.godot/imported/eclair 3.wav-bfc731445adc3043bf4975b5caf0ff44.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

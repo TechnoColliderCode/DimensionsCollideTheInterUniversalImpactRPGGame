@@ -1,0 +1,49 @@
+{
+ "markers": [
+  {
+   "x": 21,
+   "y": 14,
+   "prompt": "Enter World 1-1?",
+   "level": "World 1-1",
+   "target_map": 8,
+   "tx": 2,
+   "ty": 2
+  },
+  {
+   "x": 27,
+   "y": 13,
+   "prompt": "Enter World 1-2?",
+   "level": "World 1-2",
+   "target_map": 9,
+   "tx": 9,
+   "ty": 1
+  },
+  {
+   "x": 35,
+   "y": 13,
+   "prompt": "Enter World 1-3?",
+   "level": "World 1-3",
+   "target_map": 83,
+   "tx": 6,
+   "ty": 1
+  },
+  {
+   "x": 45,
+   "y": 13,
+   "prompt": "Enter World 1-4?",
+   "level": "World 1-4",
+   "target_map": 65,
+   "tx": 12,
+   "ty": 1
+  },
+  {
+   "x": 16,
+   "y": 14,
+   "prompt": "Enter Save Game Room?",
+   "level": "Save Game Room",
+   "target_map": 19,
+   "tx": 9,
+   "ty": 13
+  }
+ ]
+}

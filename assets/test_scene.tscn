@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://c81mwpy3t4p6a"]
+
+[ext_resource type="Script" uid="uid://rhdcjdbfnut1" path="res://scripts/test/test_scene.gd" id="1_bsukc"]
+[ext_resource type="Texture2D" uid="uid://f2mubi2k8b40" path="res://assets/sprites/backgrounds/tokyo_background.png" id="2_ug5nm"]
+[ext_resource type="Texture2D" uid="uid://b87qenq62wh5g" path="res://assets/sprites/portraits/mario_portrait.png" id="3_7diu5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(1856, 1472)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(32, 32)
+
+[node name="TestScene" type="Node2D" unique_id=1287098835]
+script = ExtResource("1_bsukc")
+
+[node name="Background" type="TextureRect" parent="." unique_id=645687140]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_ug5nm")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Boundaries" type="Node2D" parent="." unique_id=1483577108]
+
+[node name="TopWall" type="StaticBody2D" parent="Boundaries" unique_id=1080061096]
+position = Vector2(928, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/TopWall" unique_id=80452895]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="BottomWall" type="StaticBody2D" parent="Boundaries" unique_id=1876682803]
+position = Vector2(928, 1488)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/BottomWall" unique_id=1947282968]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="LeftWall" type="StaticBody2D" parent="Boundaries" unique_id=1991083968]
+position = Vector2(-16, 736)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/LeftWall" unique_id=653127428]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="Boundaries" unique_id=136715658]
+position = Vector2(1872, 736)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/RightWall" unique_id=847899190]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1918656363]
+position = Vector2(928, 736)
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=546198880]
+texture = ExtResource("3_7diu5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=287480134]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=346939994]
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.1
+drag_top_margin = 0.1
+drag_right_margin = 0.1
+drag_bottom_margin = 0.1
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1782683242]
+
+[node name="Label" type="Label" parent="UILayer" unique_id=1581991428]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 300.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "Test Scene - Tokyo Background (Press ESC to switch character)"
+
+[node name="BackButton" type="Button" parent="UILayer" unique_id=129787191]
+offset_left = 10.0
+offset_top = 40.0
+offset_right = 150.0
+offset_bottom = 70.0
+text = "Back to Menu"

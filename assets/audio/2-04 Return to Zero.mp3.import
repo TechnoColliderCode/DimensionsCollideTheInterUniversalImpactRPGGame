@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://2apw7seg7n71"
+path="res://.godot/imported/2-04 Return to Zero.mp3-12dd3ee49c77a70fa94550cd111862bf.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/2-04 Return to Zero.mp3"
+dest_files=["res://.godot/imported/2-04 Return to Zero.mp3-12dd3ee49c77a70fa94550cd111862bf.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

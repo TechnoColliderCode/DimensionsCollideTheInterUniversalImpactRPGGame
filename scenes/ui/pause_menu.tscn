@@ -1,0 +1,167 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="1_script"]
+
+[sub_resource type="Gradient" id="Gradient_cmd"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.392, 0.533, 0.71, 1, 0.133, 0.18, 0.27, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cmd"]
+gradient = SubResource("Gradient_cmd")
+width = 4
+height = 334
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_cmd"]
+texture = SubResource("GradientTexture2D_cmd")
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+content_margin_left = 0.0
+content_margin_top = 4.0
+content_margin_right = 0.0
+content_margin_bottom = 4.0
+
+[sub_resource type="Gradient" id="Gradient_zen"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.62, 0.69, 0.78, 1, 0.33, 0.4, 0.5, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_zen"]
+gradient = SubResource("Gradient_zen")
+width = 4
+height = 54
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_zen"]
+texture = SubResource("GradientTexture2D_zen")
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+
+[sub_resource type="Gradient" id="Gradient_status"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.44, 0.57, 0.75, 1, 0.02, 0.03, 0.05, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_status"]
+gradient = SubResource("Gradient_status")
+width = 4
+height = 618
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_status"]
+texture = SubResource("GradientTexture2D_status")
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(0.776, 0.796, 0.831, 1)
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_black"]
+bg_color = Color(0, 0, 0, 1)
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+
+[node name="PauseMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CommandWindow" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 322.0
+offset_bottom = 352.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="CmdInner" type="PanelContainer" parent="CommandWindow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_cmd")
+
+[node name="CommandList" type="VBoxContainer" parent="CommandWindow/CmdInner"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BlackBox" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 12.0
+offset_top = 360.0
+offset_right = 322.0
+offset_bottom = 568.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_black")
+
+[node name="InfoLabel" type="Label" parent="BlackBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.56, 0.64, 0.75, 1)
+autowrap_mode = 2
+
+[node name="ZennyWindow" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 12.0
+offset_top = 576.0
+offset_right = 322.0
+offset_bottom = 636.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="ZennyInner" type="PanelContainer" parent="ZennyWindow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_zen")
+
+[node name="ZennyLabel" type="Label" parent="ZennyWindow/ZennyInner"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.72, 0.8, 0.93, 1)
+text = "0 Zenny"
+horizontal_alignment = 1
+
+[node name="StatusWindow" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 330.0
+offset_top = 12.0
+offset_right = 1140.0
+offset_bottom = 636.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="StatusInner" type="PanelContainer" parent="StatusWindow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_status")
+
+[node name="StatusList" type="VBoxContainer" parent="StatusWindow/StatusInner"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 22

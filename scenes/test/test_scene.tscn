@@ -1,0 +1,97 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/test/test_scene.gd" id="1_test"]
+[ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/tokyo_background.png" id="2_bg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(24, 24)
+
+[node name="TestScene" type="Node2D"]
+script = ExtResource("1_test")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(928, 736)
+texture = ExtResource("2_bg")
+
+[node name="Boundaries" type="Node2D" parent="."]
+
+[node name="TopWall" type="StaticBody2D" parent="Boundaries"]
+position = Vector2(928, -16)
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/TopWall"]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="BottomWall" type="StaticBody2D" parent="Boundaries"]
+position = Vector2(928, 1488)
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/BottomWall"]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="LeftWall" type="StaticBody2D" parent="Boundaries"]
+position = Vector2(-16, 736)
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/LeftWall"]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="RightWall" type="StaticBody2D" parent="Boundaries"]
+position = Vector2(1872, 736)
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/RightWall"]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(928, 736)
+collision_layer = 1
+collision_mask = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+enabled = true
+position_smoothing_enabled = true
+position_smoothing_speed = 5.0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.1
+drag_top_margin = 0.1
+drag_right_margin = 0.1
+drag_bottom_margin = 0.1
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="UILayer"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 500.0
+offset_bottom = 30.0
+text = "Test Scene - Tokyo Background (Arrow Keys to move, ESC to switch)"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="CharLabel" type="Label" parent="UILayer"]
+unique_name_in_owner = true
+offset_left = 10.0
+offset_top = 30.0
+offset_right = 300.0
+offset_bottom = 50.0
+text = "Character: Mario"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.3, 1.0, 0.5, 1)
+
+[node name="BackButton" type="Button" parent="UILayer"]
+offset_left = 10.0
+offset_top = 55.0
+offset_right = 150.0
+offset_bottom = 85.0
+text = "Back to Menu"

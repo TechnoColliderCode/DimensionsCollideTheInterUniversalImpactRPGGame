@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b7ddomxcxix6a"
+path="res://.godot/imported/luigi - 006.wav-4cbca10e71d13b3f04c791d2e8ee9d9e.sample"
+
+[deps]
+
+source_file="res://assets/port/battle/se/luigi - 006.wav"
+dest_files=["res://.godot/imported/luigi - 006.wav-4cbca10e71d13b3f04c791d2e8ee9d9e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

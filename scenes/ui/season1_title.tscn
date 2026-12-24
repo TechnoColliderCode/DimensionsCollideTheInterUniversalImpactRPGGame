@@ -1,0 +1,239 @@
+[gd_scene format=3 uid="uid://butgx0warfir8"]
+
+[ext_resource type="Script" uid="uid://b41f30hejmw5" path="res://scripts/ui/season1_title.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cwt57wormlead" path="res://assets/backgrounds/season1_title/sailor_moon_title.png" id="2_sailor"]
+[ext_resource type="Texture2D" uid="uid://ccsv7of70gecp" path="res://assets/backgrounds/season1_title/mario_title.png" id="3_mario"]
+[ext_resource type="Texture2D" uid="uid://x07tvd0phobw" path="res://assets/backgrounds/season1_title/luigi_title.png" id="4_luigi"]
+[ext_resource type="Texture2D" uid="uid://r6p0vri7n0qd" path="res://assets/backgrounds/season1_title/sonic_shadow_title.png" id="5_sonic"]
+[ext_resource type="Texture2D" uid="uid://du6jvuca50tab" path="res://assets/backgrounds/season1_title/yoshi_title.png" id="6_yoshi"]
+[ext_resource type="Texture2D" uid="uid://qihxvdd8157x" path="res://scenes/ui/static-assets-upload3533139447508473701.webp" id="7_04bqi"]
+[ext_resource type="FontFile" uid="uid://dm15smbatic45" path="res://assets/fonts/Super-Mario-Bros--3.ttf" id="8_smb3font"]
+[ext_resource type="Texture2D" uid="uid://qd2aaf2ikbnr" path="res://assets/ui/menu_cursor.png" id="9_cursor"]
+[ext_resource type="Texture2D" uid="uid://dvmbjhuxapas3" path="res://assets/ui/logo.png" id="10_j3b2w"]
+[ext_resource type="AudioStream" uid="uid://j0orw22imb46" path="res://assets/audio/season1_title_music.mp3" id="11_music"]
+
+[node name="Season1Title" type="Control" unique_id=1415269233]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="PortalBackground" type="TextureRect" parent="." unique_id=78431313]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 3
+stretch_mode = 6
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=578229507]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.02, 0.08, 0.55)
+
+[node name="Characters" type="Control" parent="." unique_id=1446548131]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarioLeft" type="TextureRect" parent="Characters" unique_id=1409992911]
+layout_mode = 1
+offset_left = 22.0
+offset_top = 214.99998
+offset_right = 378.01965
+offset_bottom = 622.84863
+rotation = 0.117609136
+texture = ExtResource("3_mario")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="LuigiLeft" type="TextureRect" parent="Characters" unique_id=1675411673]
+layout_mode = 1
+offset_left = 578.0
+offset_top = -173.99997
+offset_right = 1741.6564
+offset_bottom = -20.956116
+rotation = 2.2391195
+texture = ExtResource("4_luigi")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="YoshiMiddleLeft" type="TextureRect" parent="Characters" unique_id=1516308328]
+layout_mode = 1
+offset_left = -71.0
+offset_top = -2.0
+offset_right = 323.3396
+offset_bottom = 254.0
+texture = ExtResource("6_yoshi")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="SailorMoonCenter" type="TextureRect" parent="Characters" unique_id=222558506]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -366.0
+offset_top = -318.0
+offset_right = 342.0
+offset_bottom = 319.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_sailor")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="SonicRight" type="TextureRect" parent="Characters" unique_id=407568746]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -400.0
+offset_top = 200.0
+offset_right = -50.0
+offset_bottom = 500.0
+grow_horizontal = 0
+texture = ExtResource("5_sonic")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="SeasonTitle" type="Label" parent="." unique_id=1795078134]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -695.0
+offset_top = 98.0
+offset_right = -95.0
+offset_bottom = 165.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.3, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 48
+text = "SEASON 1"
+horizontal_alignment = 1
+
+[node name="SeasonSubtitle" type="Label" parent="." unique_id=975907547]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -85994.0
+offset_top = -6608.0
+offset_right = -85394.0
+offset_bottom = -6568.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.7)
+theme_override_font_sizes/font_size = 22
+text = "The Dimensional Rift"
+horizontal_alignment = 1
+
+[node name="StaticAssetsUpload3533139447508473701" type="Sprite2D" parent="." unique_id=2145254028]
+position = Vector2(923, 324.96875)
+scale = Vector2(0.39081457, 0.47607458)
+texture = ExtResource("7_04bqi")
+
+[node name="Menu" type="Control" parent="." unique_id=613606217]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = 140.0
+offset_right = 120.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StartGame" type="Label" parent="Menu" unique_id=1197820220]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_smb3font")
+theme_override_font_sizes/font_size = 24
+text = "START GAME"
+horizontal_alignment = 1
+
+[node name="Exit" type="Label" parent="Menu" unique_id=1803291075]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_top = 50.0
+offset_right = 100.0
+offset_bottom = 90.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.5)
+theme_override_fonts/font = ExtResource("8_smb3font")
+theme_override_font_sizes/font_size = 24
+text = "EXIT"
+horizontal_alignment = 1
+
+[node name="MenuCursor" type="Sprite2D" parent="Menu" unique_id=1793424384]
+unique_name_in_owner = true
+position = Vector2(-56.125, 13.999989)
+scale = Vector2(2.644737, 2.8750014)
+texture = ExtResource("9_cursor")
+
+[node name="Logo" type="TextureRect" parent="Menu" unique_id=1450179295]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1007.0
+offset_top = -571.0
+offset_right = 186.0
+offset_bottom = -337.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_j3b2w")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="BlackFade" type="ColorRect" parent="." unique_id=1026702964]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1868030803]
+stream = ExtResource("11_music")
+volume_db = -6.0
+autoplay = true

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://brittih3vg4wi"
+path="res://.godot/imported/SaveLoad Menu.mp3-a764b6377c998597319ab675b6da31d5.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/SaveLoad Menu.mp3"
+dest_files=["res://.godot/imported/SaveLoad Menu.mp3-a764b6377c998597319ab675b6da31d5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

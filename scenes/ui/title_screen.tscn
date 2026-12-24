@@ -1,0 +1,126 @@
+[gd_scene load_steps=6 format=3 uid="uid://5b2e3fkndpec"]
+
+[ext_resource type="Script" uid="uid://b8ui71d3750yw" path="res://scripts/ui/title_screen.gd" id="1_title"]
+[ext_resource type="PackedScene" path="res://scenes/ui/main_menu.tscn" id="2_menu"]
+[ext_resource type="Texture2D" uid="uid://dvmbjhuxapas3" path="res://assets/ui/logo.png" id="3_logo"]
+[ext_resource type="Texture2D" uid="uid://dbv1nmkrsaadn" path="res://assets/ui/press_start.png" id="4_press"]
+[ext_resource type="AudioStream" path="res://assets/audio/Dimensions Collide Title Screen.mp3" id="5_music"]
+
+[node name="TitleScreen" type="Control" unique_id=554474958]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title")
+next_scene = ExtResource("2_menu")
+
+[node name="BackgroundVideo" type="VideoStreamPlayer" parent="." unique_id=2099963103]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+volume_db = -80.0
+autoplay = true
+loop = true
+
+[node name="ContentArea" type="Control" parent="." unique_id=713370194]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Logo" type="TextureRect" parent="ContentArea" unique_id=1042318361]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -730.0
+offset_top = -484.0
+offset_right = 761.0
+offset_bottom = 386.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_logo")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="PressStart" type="TextureRect" parent="ContentArea" unique_id=1244243154]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -304.0
+offset_top = 135.0
+offset_right = 302.0
+offset_bottom = 231.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = ExtResource("4_press")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Hint" type="Label" parent="ContentArea" unique_id=2098066796]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -391.0
+offset_top = 274.0
+offset_right = 387.0
+offset_bottom = 331.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.45)
+theme_override_font_sizes/font_size = 14
+text = "TechnoCollider Animations, With The Help Of Galaxy4Productions Studios
+Presents The Ultimate Mutliversal Crossover"
+horizontal_alignment = 1
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_music")
+autoplay = true
+
+[node name="BlackFade" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VersionLabel" type="Label" parent="." unique_id=1079997063]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -30.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.4)
+theme_override_font_sizes/font_size = 12
+text = "v0.1.0 CONCEPT BUILD"
+horizontal_alignment = 2

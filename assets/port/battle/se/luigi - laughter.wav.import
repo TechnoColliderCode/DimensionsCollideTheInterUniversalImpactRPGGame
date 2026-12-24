@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://brevbljjd835c"
+path="res://.godot/imported/luigi - laughter.wav-3a80140f5d867885938c1738ebf7eefc.sample"
+
+[deps]
+
+source_file="res://assets/port/battle/se/luigi - laughter.wav"
+dest_files=["res://.godot/imported/luigi - laughter.wav-3a80140f5d867885938c1738ebf7eefc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

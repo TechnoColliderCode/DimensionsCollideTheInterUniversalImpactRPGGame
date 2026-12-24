@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c8u1yf3iolbhd"
+path="res://.godot/imported/Mario World (overWorld).mp3-98117418479720edfa556b959c079032.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/Mario World (overWorld).mp3"
+dest_files=["res://.godot/imported/Mario World (overWorld).mp3-98117418479720edfa556b959c079032.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,255 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/online_menu.gd" id="1_online"]
+[ext_resource type="AudioStream" path="res://assets/audio/online_menu_music.mp3" id="2_music"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.04, 0.04, 0.12, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3, 0.7, 1.0, 0.8)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 24.0
+content_margin_top = 22.0
+content_margin_right = 24.0
+content_margin_bottom = 22.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_input"]
+bg_color = Color(0.02, 0.02, 0.08, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.8, 1.0, 0.5)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 34
+font_color = Color(0.85, 0.95, 1, 1)
+
+[node name="OnlineMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_online")
+
+[node name="BackgroundVideo" type="VideoStreamPlayer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+autoplay = true
+expand_mode = 1
+loop = true
+volume = 0.0
+
+[node name="Overlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.02, 0.08, 0.55)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 120
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 120
+theme_override_constants/margin_bottom = 60
+
+[node name="Columns" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Options" type="VBoxContainer" parent="Margin/Columns"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="Margin/Columns/Options"]
+layout_mode = 2
+text = "ONLINE"
+label_settings = SubResource("LabelSettings_title")
+
+[node name="UserLabel" type="Label" parent="Margin/Columns/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+text = "SIGNED IN"
+
+[node name="Spacer1" type="Control" parent="Margin/Columns/Options"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="HostButton" type="Button" parent="Margin/Columns/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "HOST GAME"
+
+[node name="BrowseButton" type="Button" parent="Margin/Columns/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "JOIN GAME"
+
+[node name="Spacer2" type="Control" parent="Margin/Columns/Options"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LogoutButton" type="Button" parent="Margin/Columns/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "LOG OUT"
+
+[node name="BackButton" type="Button" parent="Margin/Columns/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "◀ BACK"
+
+[node name="ContextPanel" type="PanelContainer" parent="Margin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Context" type="VBoxContainer" parent="Margin/Columns/ContextPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ContextTitle" type="Label" parent="Margin/Columns/ContextPanel/Context"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "GAME BROWSER"
+
+[node name="HostView" type="VBoxContainer" parent="Margin/Columns/ContextPanel/Context"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="RoomNameRow" type="HBoxContainer" parent="Margin/Columns/ContextPanel/Context/HostView"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="NameLabel" type="Label" parent="Margin/Columns/ContextPanel/Context/HostView/RoomNameRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(130, 0)
+theme_override_font_sizes/font_size = 15
+text = "GAME NAME"
+
+[node name="RoomNameEdit" type="LineEdit" parent="Margin/Columns/ContextPanel/Context/HostView/RoomNameRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_input")
+max_length = 32
+placeholder_text = "My Dimensions Match"
+
+[node name="PlayersRow" type="HBoxContainer" parent="Margin/Columns/ContextPanel/Context/HostView"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PlayersLabel" type="Label" parent="Margin/Columns/ContextPanel/Context/HostView/PlayersRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(130, 0)
+theme_override_font_sizes/font_size = 15
+text = "MAX PLAYERS"
+
+[node name="PlayersSpin" type="SpinBox" parent="Margin/Columns/ContextPanel/Context/HostView/PlayersRow"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 2.0
+max_value = 8.0
+value = 4.0
+
+[node name="HostStatus" type="Label" parent="Margin/Columns/ContextPanel/Context/HostView"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 22)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+
+[node name="SpacerHost" type="Control" parent="Margin/Columns/ContextPanel/Context/HostView"]
+layout_mode = 2
+
+[node name="HostConfirmButton" type="Button" parent="Margin/Columns/ContextPanel/Context/HostView"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+text = "CREATE GAME"
+
+[node name="BrowseView" type="VBoxContainer" parent="Margin/Columns/ContextPanel/Context"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BrowseBar" type="HBoxContainer" parent="Margin/Columns/ContextPanel/Context/BrowseView"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="RefreshButton" type="Button" parent="Margin/Columns/ContextPanel/Context/BrowseView/BrowseBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "REFRESH"
+
+[node name="JoinButton" type="Button" parent="Margin/Columns/ContextPanel/Context/BrowseView/BrowseBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "JOIN SELECTED"
+
+[node name="RoomList" type="ItemList" parent="Margin/Columns/ContextPanel/Context/BrowseView"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 15
+
+[node name="BrowseStatus" type="Label" parent="Margin/Columns/ContextPanel/Context/BrowseView"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0, 22)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+
+[node name="BlackFade" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_music")
+autoplay = true
+volume_db = -6.0

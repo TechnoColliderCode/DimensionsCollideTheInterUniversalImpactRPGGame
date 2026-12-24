@@ -1,0 +1,157 @@
+{
+ "map_id": 333,
+ "name": "Area 1",
+ "tile_size": 48,
+ "width": 40,
+ "height": 20,
+ "image": "map.png",
+ "over_image": "map_over.png",
+ "blocked": [
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000001100000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000001000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000110000000000000000000000000001100",
+  "0000000000000000000000000000000000000000",
+  "0001100000000000000110000000000000000000",
+  "0000000000000000000000000000000011000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000001000000000000001000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "1100000000000000110000000000000000000000"
+ ],
+ "passage": [
+  "ffffffffffffffffffffffffffffffffffffffff",
+  "ffffffffffffffffffffffffffffffffffffffff",
+  "ffffffffffffffffffffffffffffffffffffffff",
+  "ffffffffffffffffffffffffffffffffffffffff",
+  "ffffffffffffffffffffffffffffffffffffffff",
+  "ffffffffffffffffffffffffffffffffffffffff",
+  "ffffffffffffffffffffffffffffffffffffffff",
+  "ffffffffffffffffffffffff00ffffffffffffff",
+  "ffffffffffffffffffffffff77ffffffffffffff",
+  "ffffffffffffffffff0fffffffffffffffffffff",
+  "ffffffffffffffffffffffffffffffffffffffff",
+  "fffffff00fffffffffffffffffffffffffff00ff",
+  "fffffff77fffffffffffffffffffffffffffffff",
+  "fff00ffffffffffffff00fffffffffffffffffff",
+  "ffffffffffffffffffffffffffffffff00fff577",
+  "7773ffffffffffffffffffffffffffff77fffdff",
+  "fffbffffffff0fff53fffffffff0fffffffffdff",
+  "ffff7773fffff577ff77773ffffffffffff57fff",
+  "ffffffff77777ffffffffff777777777777fffff",
+  "00ffffffffffffff00ffffffffffffffffffffff"
+ ],
+ "star": [
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000000000000000000000",
+  "0000000000000000000000001100000000000000",
+  "0000000000000000000000001100000000000000",
+  "0000000000000000000000001100000000000000",
+  "0000000000000000001000000000000000000000",
+  "0000000110000000001000000000000000000000",
+  "0000000110000000000000000000000000001100",
+  "0000000110000000000000000000000000001100",
+  "0001100000000000000110000000000011000000",
+  "0001100000000000000110000000000011000000",
+  "0000000000001000000000000001000011000000",
+  "0000000000001000000000000001000000000000",
+  "0000000000001000000000000001000000000000",
+  "1100000000000000000000000000000000000000",
+  "1100000000000000110000000000000000000000",
+  "1100000000000000110000000000000000000000",
+  "0000000001100000000110000000000000000000"
+ ],
+ "exits": [
+  {
+   "x": 0,
+   "y": 9,
+   "trigger": "touch",
+   "target_map": 3,
+   "tx": 34,
+   "ty": 38
+  },
+  {
+   "x": 0,
+   "y": 10,
+   "trigger": "touch",
+   "target_map": 3,
+   "tx": 34,
+   "ty": 38
+  },
+  {
+   "x": 0,
+   "y": 11,
+   "trigger": "touch",
+   "target_map": 3,
+   "tx": 34,
+   "ty": 38
+  },
+  {
+   "x": 0,
+   "y": 12,
+   "trigger": "touch",
+   "target_map": 3,
+   "tx": 34,
+   "ty": 38
+  },
+  {
+   "x": 0,
+   "y": 13,
+   "trigger": "touch",
+   "target_map": 3,
+   "tx": 34,
+   "ty": 38
+  },
+  {
+   "x": 0,
+   "y": 14,
+   "trigger": "touch",
+   "target_map": 3,
+   "tx": 34,
+   "ty": 38
+  },
+  {
+   "x": 39,
+   "y": 10,
+   "trigger": "touch",
+   "target_map": 334,
+   "tx": 1,
+   "ty": 37
+  },
+  {
+   "x": 39,
+   "y": 11,
+   "trigger": "touch",
+   "target_map": 334,
+   "tx": 1,
+   "ty": 38
+  },
+  {
+   "x": 39,
+   "y": 12,
+   "trigger": "touch",
+   "target_map": 334,
+   "tx": 1,
+   "ty": 39
+  },
+  {
+   "x": 39,
+   "y": 13,
+   "trigger": "touch",
+   "target_map": 334,
+   "tx": 1,
+   "ty": 40
+  }
+ ]
+}
