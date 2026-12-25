@@ -203,6 +203,9 @@ func _load_data() -> void:
 		for rv in rows_raw[rk]:
 			int_rows.append(int(rv))
 		battler_rows_db[str(rk)] = int_rows
+	# Store each skill id inside its entry (needed for Specials effects).
+	for sk_id in skills_db.keys():
+		skills_db[sk_id]["id"] = int(sk_id)
 
 
 func _param(ps: Dictionary, tag: String, idx: int, fallback: int) -> int:
@@ -249,10 +252,18 @@ func _make_actor(aid: int) -> BattleActor:
 	act.commands = []
 	for cid in cls.get("commands", [7, 2, 3, 4, 5]):
 		act.commands.append(int(cid))
+	# SMRPGSS stores the Specials in the class learnings as [level, skill_id].
+	# There is no level-up system yet, so every class Special is known from the
+	# start. SP is raised to the value for the level of the last Special, so the
+	# party can pay for all of them.
 	act.skill_ids = []
+	var last_learn_lvl: int = lvl
 	for pair in cls.get("learnings", []):
-		if int(pair[0]) <= lvl:
-			act.skill_ids.append(int(pair[1]))
+		act.skill_ids.append(int(pair[1]))
+		last_learn_lvl = maxi(last_learn_lvl, int(pair[0]))
+	if not act.skill_ids.is_empty():
+		act.max_sp = maxi(act.max_sp, _param(ps, "maxsp", last_learn_lvl - 1, act.max_sp))
+		act.sp = act.max_sp
 	return act
 
 
@@ -1266,9 +1277,7 @@ func _choose_skill(sid: int) -> void:
 		else:
 			_open_target_enemy({"actor": actor, "kind": "skill", "cmd_id": int(_ctx.get("cmd_id", 2)), "skill_id": sid})
 	else:
-		if scope == 4:
-			_start_party_action({"actor": actor, "kind": "skill", "cmd_id": int(_ctx.get("cmd_id", 2)), "skill_id": sid, "target": actor})
-		elif scope == 3:
+		if scope == 4 or scope == 3:
 			_start_party_action({"actor": actor, "kind": "skill", "cmd_id": int(_ctx.get("cmd_id", 2)), "skill_id": sid, "all": true})
 		else:
 			_open_target_ally({"actor": actor, "kind": "skill", "cmd_id": int(_ctx.get("cmd_id", 2)), "skill_id": sid})
@@ -2264,6 +2273,11 @@ func _do_skill(src, sk: Dictionary, targets: Array) -> void:
 		await _sleep(0.12)
 	if src is BattleActor:
 		_actor_finish_pose(src as BattleActor)
+	# Support Specials use a simple effect until status effects exist.
+	var support_kind: String = _special_support_kind(int(sk.get("id", 0)))
+	if support_kind != "":
+		await _do_special_support(src, sk, support_kind, targets)
+		return
 	var is_heal: bool = not _skill_targets_enemies(sk)
 	for t in targets:
 		if t == null or not bool(t.alive):
@@ -2293,8 +2307,93 @@ func _do_skill(src, sk: Dictionary, targets: Array) -> void:
 				await _say("%s took no damage!" % str(t.display_name), 0.7)
 			else:
 				await _say("%s takes %d damage!" % [str(t.display_name), effect], 0.7)
+			# Luigi's Starlight (127) also removes some enemy SP.
+			if int(sk.get("id", 0)) == 127 and t is BattleEnemy and int(t.sp) > 0:
+				var sp_lost: int = maxi(1, int(t.sp) / 4)
+				t.sp -= sp_lost
+				await _say("%s loses %d SP!" % [str(t.display_name), sp_lost], 0.65)
 			if not bool(t.alive):
 				await _on_battler_down(t)
+
+
+## Simple effects for the support Specials (the battle system has no status
+## effects yet). Maps the SMRPGSS skill id to an effect name.
+func _special_support_kind(sid: int) -> String:
+	match sid:
+		325:
+			return "refresh"
+		108:
+			return "neutralize"
+		338:
+			return "cure"
+		339:
+			return "cleanse"
+		128:
+			return "regenerate"
+		336:
+			return "debilitate"
+	return ""
+
+
+func _do_special_support(src, sk: Dictionary, kind: String, targets: Array) -> void:
+	match kind:
+		"refresh":
+			# Refresh: all allies recover 20% of max SP.
+			for t in targets:
+				if t == null or not bool(t.alive) or int(t.max_sp) <= 0:
+					continue
+				var before: int = int(t.sp)
+				t.sp = mini(int(t.max_sp), int(t.sp) + maxi(1, int(t.max_sp) / 5))
+				await _say("%s recovers %d SP!" % [str(t.display_name), int(t.sp) - before], 0.65)
+		"cure":
+			# Cure: all allies recover 30% of max HP.
+			for t in targets:
+				if t == null or not bool(t.alive):
+					continue
+				var before: int = int(t.hp)
+				t.hp = mini(int(t.max_hp), int(t.hp) + maxi(1, int(t.max_hp) * 3 / 10))
+				_pulse_face(t as BattleActor)
+				await _say("%s recovers %d HP!" % [str(t.display_name), int(t.hp) - before], 0.65)
+		"cleanse":
+			# Cleanse: all allies recover 20% of max HP and lose status effects.
+			for t in targets:
+				if t == null or not bool(t.alive):
+					continue
+				var before: int = int(t.hp)
+				t.hp = mini(int(t.max_hp), int(t.hp) + maxi(1, int(t.max_hp) / 5))
+				_pulse_face(t as BattleActor)
+				await _say("%s recovers %d HP!" % [str(t.display_name), int(t.hp) - before], 0.65)
+		"regenerate":
+			# Regenerate: all allies' SP becomes full.
+			for t in targets:
+				if t == null or not bool(t.alive) or int(t.max_sp) <= 0:
+					continue
+				t.sp = int(t.max_sp)
+				await _say("%s's SP is full!" % str(t.display_name), 0.65)
+		"neutralize":
+			# Neutralize: all enemies lose their guard and 20% of their attack.
+			var any: bool = false
+			for t in targets:
+				if t == null or not bool(t.alive) or not (t is BattleEnemy):
+					continue
+				var en := t as BattleEnemy
+				en.defending = false
+				en.atk = maxi(1, int(en.atk * 4 / 5))
+				any = true
+				await _say("%s lost its guard!" % str(en.display_name), 0.65)
+			if not any:
+				await _say("Nothing to neutralize!", 0.7)
+		"debilitate":
+			# Debilitate: one enemy loses 25% of every stat.
+			for t in targets:
+				if t == null or not bool(t.alive) or not (t is BattleEnemy):
+					continue
+				var en2 := t as BattleEnemy
+				en2.atk = maxi(1, int(en2.atk * 3 / 4))
+				en2.dfn = maxi(1, int(en2.dfn * 3 / 4))
+				en2.spi = maxi(1, int(en2.spi * 3 / 4))
+				en2.agi = maxi(1, int(en2.agi * 3 / 4))
+				await _say("%s feels weaker!" % str(en2.display_name), 0.7)
 
 
 func _do_item(actor: BattleActor, item_id: int, target) -> void:
@@ -2536,10 +2635,7 @@ func _perform_party(actor: BattleActor, action: Dictionary) -> void:
 				return
 			actor.sp = maxi(0, actor.sp - cost)
 			var targets: Array = []
-			var scope: int = int(sk.get("scope", 0))
-			if not _skill_targets_enemies(sk) and scope == 4:
-				targets.append(actor)
-			elif bool(action.get("all", false)):
+			if bool(action.get("all", false)):
 				if _skill_targets_enemies(sk):
 					for e in enemies:
 						if e.alive:
