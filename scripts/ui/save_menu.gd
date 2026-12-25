@@ -23,7 +23,12 @@ func _ready() -> void:
 	_setup_video_background()
 	_black_fade.modulate.a = 1.0
 	_mode = SaveManager.save_menu_mode
-	_mode_label.text = "NEW GAME" if _mode == "new_game" else "CONTINUE"
+	if _mode == "new_game":
+		_mode_label.text = "NEW GAME"
+	elif _mode == "save":
+		_mode_label.text = "SAVE"
+	else:
+		_mode_label.text = "CONTINUE"
 	_left_arrow.pressed.connect(_on_left_pressed)
 	_right_arrow.pressed.connect(_on_right_pressed)
 	_delete_button.pressed.connect(_on_delete_pressed)
@@ -91,6 +96,7 @@ func _animate_switch() -> void:
 
 func _update_display() -> void:
 	_file_label.text = "File %d" % _current_slot
+	_delete_button.visible = _mode != "save"
 	var data := SaveManager.get_slot_info(_current_slot)
 	var has_save := not data.is_empty()
 	if has_save:
@@ -115,7 +121,7 @@ func _update_display() -> void:
 			_delete_button.modulate = Color(0.5, 0.5, 0.5, 0.5)
 		else:
 			_slot_title.text = "— EMPTY —"
-			_slot_info.text = "No save data"
+			_slot_info.text = "Save your game here" if _mode == "save" else "No save data"
 			_slot_status.text = ""
 			_delete_button.disabled = true
 			_delete_button.modulate = Color(0.5, 0.5, 0.5, 0.5)
@@ -138,6 +144,21 @@ func _on_slot_clicked(_event: InputEvent) -> void:
 		SaveManager.save_game(_current_slot, new_data)
 		_fade_to_black(func() -> void:
 			get_tree().change_scene_to_file("res://scenes/ui/season_select.tscn"))
+	elif _mode == "save":
+		_transitioning = true
+		var save_data: Dictionary = data.duplicate()
+		if save_data.is_empty():
+			save_data = {
+				"player_name": "Player",
+				"chapter": "1",
+				"playtime": 0,
+				"location": "starting_area"
+			}
+		SaveManager.save_game(_current_slot, save_data)
+		_mode_label.text = "SAVED!"
+		_slot_status.text = "Saved to File %d" % _current_slot
+		_fade_to_black(func() -> void:
+			get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn"))
 	else:
 		if not data.is_empty():
 			_transitioning = true
@@ -160,8 +181,9 @@ func _on_return_pressed() -> void:
 	if _transitioning:
 		return
 	_transitioning = true
+	var dest: String = "res://scenes/ui/main_menu.tscn" if _mode == "save" else "res://scenes/ui/story_menu.tscn"
 	_fade_to_black(func() -> void:
-		get_tree().change_scene_to_file("res://scenes/ui/story_menu.tscn"))
+		get_tree().change_scene_to_file(dest))
 
 
 func _fade_to_black(callback: Callable) -> void:

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bd3kihfvhjkcp"
+path="res://.godot/imported/You Failed!.mp3-b69655ab98cfaf9b7b88dac4e13007d0.mp3str"
+
+[deps]
+
+source_file="res://You Failed!.mp3"
+dest_files=["res://.godot/imported/You Failed!.mp3-b69655ab98cfaf9b7b88dac4e13007d0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

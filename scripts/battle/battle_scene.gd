@@ -19,6 +19,15 @@ const STAGE_H: float = 360.0
 const ATB_MAX: float = 1000.0
 const PARTY_Y: float = 262.0
 const MENU_BOTTOM: float = 258.0
+## Game-over screen: FAILED banner, Continue? prompt and countdown.
+const FAILED_IMAGE: String = "res://assets/ui/failed.png"
+const FAIL_SECONDS: float = 20.0
+## Fail screen music: FAILED banner and the Continue? prompt.
+const FAILED_MUSIC: String = "res://assets/audio/You Failed!.mp3"
+const CONTINUE_MUSIC: String = "res://assets/audio/Continue.mp3"
+## Game Over image and music when the player picks No on Continue?.
+const GAME_OVER_IMAGE: String = "res://assets/ui/game_over.png"
+const GAME_OVER_MUSIC: String = "res://assets/audio/Game Over.mp3"
 
 enum State { BUSY, ATB, MENU, END }
 
@@ -142,6 +151,20 @@ var _menu_panel: XPWindow = null
 var _black_fade: ColorRect = null
 var _party_slots: Array[Dictionary] = []
 var _music_player: AudioStreamPlayer = null
+var _fail_dim: ColorRect = null
+var _fail_image: TextureRect = null
+var _fail_panel: Panel = null
+var _fail_prompt: Label = null
+var _fail_yes: Label = null
+var _fail_no: Label = null
+var _fail_active: bool = false
+var _fail_idx: int = 0
+var _fail_choice: int = -1
+var _fail_time: float = 0.0
+var _fail_flash_t: float = 0.0
+var _fail_music: AudioStreamPlayer = null
+var _continue_music: AudioStreamPlayer = null
+var _gameover_image: TextureRect = null
 
 
 func _ready() -> void:
@@ -174,6 +197,19 @@ func _start_battle_music() -> void:
 	_music_player.stream = stream
 	add_child(_music_player)
 	_music_player.play()
+
+
+## One-shot music player for the fail screen.
+func _make_fail_music(path: String) -> AudioStreamPlayer:
+	if not ResourceLoader.exists(path):
+		return null
+	var stream = load(path)
+	if not (stream is AudioStream):
+		return null
+	var pl := AudioStreamPlayer.new()
+	pl.stream = stream
+	add_child(pl)
+	return pl
 
 
 # ---------------------------------------------------------------------------
@@ -502,12 +538,108 @@ func _build_ui() -> void:
 	_menu_panel.visible = false
 	_stage.add_child(_menu_panel)
 
+	_build_fail_ui()
+
 	_black_fade = ColorRect.new()
 	_black_fade.name = "BlackFade"
 	_black_fade.color = Color(0, 0, 0, 1)
 	_black_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_black_fade)
 	_black_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+
+## Game-over overlay: dark layer, FAILED banner and the Continue? prompt.
+func _build_fail_ui() -> void:
+	_fail_dim = ColorRect.new()
+	_fail_dim.name = "FailDim"
+	_fail_dim.position = Vector2.ZERO
+	_fail_dim.size = Vector2(STAGE_W, STAGE_H)
+	_fail_dim.color = Color(0, 0, 0, 0.62)
+	_fail_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fail_dim.visible = false
+	_stage.add_child(_fail_dim)
+
+	_fail_image = TextureRect.new()
+	_fail_image.name = "FailImage"
+	_fail_image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_fail_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_fail_image.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_fail_image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fail_image.size = Vector2(304, 114)
+	_fail_image.visible = false
+	if ResourceLoader.exists(FAILED_IMAGE):
+		_fail_image.texture = load(FAILED_IMAGE) as Texture2D
+	_stage.add_child(_fail_image)
+
+	_fail_panel = Panel.new()
+	_fail_panel.name = "FailPanel"
+	_fail_panel.position = Vector2(190, 250)
+	_fail_panel.size = Vector2(260, 88)
+	_fail_panel.add_theme_stylebox_override("panel", _make_box(Color(0.03, 0.05, 0.16, 0.92), Color(0.85, 0.88, 1.0), 2, 4))
+	_fail_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fail_panel.visible = false
+	_stage.add_child(_fail_panel)
+
+	_fail_prompt = Label.new()
+	_fail_prompt.position = Vector2(0, 8)
+	_fail_prompt.size = Vector2(260, 26)
+	_fail_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_fail_prompt.add_theme_font_size_override("font_size", 16)
+	_fail_prompt.add_theme_color_override("font_color", Color(1, 1, 1))
+	_fail_prompt.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	_fail_prompt.add_theme_constant_override("outline_size", 2)
+	_fail_prompt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fail_panel.add_child(_fail_prompt)
+
+	_fail_yes = Label.new()
+	_fail_yes.text = "Yes"
+	_fail_yes.position = Vector2(36, 48)
+	_fail_yes.size = Vector2(80, 28)
+	_fail_yes.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_fail_yes.add_theme_font_size_override("font_size", 19)
+	_fail_yes.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	_fail_yes.add_theme_constant_override("outline_size", 2)
+	_fail_panel.add_child(_fail_yes)
+
+	_fail_no = Label.new()
+	_fail_no.text = "No"
+	_fail_no.position = Vector2(144, 48)
+	_fail_no.size = Vector2(80, 28)
+	_fail_no.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_fail_no.add_theme_font_size_override("font_size", 19)
+	_fail_no.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	_fail_no.add_theme_constant_override("outline_size", 2)
+	_fail_panel.add_child(_fail_no)
+
+	_gameover_image = TextureRect.new()
+	_gameover_image.name = "GameOverImage"
+	_gameover_image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_gameover_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_gameover_image.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_gameover_image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_gameover_image.size = Vector2(532, 78)
+	_gameover_image.position = Vector2((STAGE_W - 532.0) * 0.5, (STAGE_H - 78.0) * 0.5)
+	_gameover_image.visible = false
+	if ResourceLoader.exists(GAME_OVER_IMAGE):
+		_gameover_image.texture = load(GAME_OVER_IMAGE) as Texture2D
+	_stage.add_child(_gameover_image)
+
+
+## Yes is green and No is red; the selected text flashes.
+func _update_fail_ui() -> void:
+	if _fail_prompt != null:
+		_fail_prompt.text = "Continue?  %d" % int(ceil(_fail_time))
+	var pulse: float = 0.30 + 0.70 * (0.5 + 0.5 * sin(_fail_flash_t * 10.0))
+	var yes_col: Color = Color(1, 1, 1, 0.55)
+	var no_col: Color = Color(1, 1, 1, 0.55)
+	if _fail_idx == 0:
+		yes_col = Color(0.30, 1.0, 0.45, pulse)
+	else:
+		no_col = Color(1.0, 0.30, 0.26, pulse)
+	if _fail_yes != null:
+		_fail_yes.add_theme_color_override("font_color", yes_col)
+	if _fail_no != null:
+		_fail_no.add_theme_color_override("font_color", no_col)
 
 
 func _layout_stage() -> void:
@@ -1342,6 +1474,35 @@ func _menu_cancel() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _fail_active:
+		if event.is_action_pressed("move_left") or event.is_action_pressed("move_up"):
+			if _fail_idx != 0:
+				_fail_idx = 0
+				SFX.play_cursor()
+				_update_fail_ui()
+			get_viewport().set_input_as_handled()
+			return
+		if event.is_action_pressed("move_right") or event.is_action_pressed("move_down"):
+			if _fail_idx != 1:
+				_fail_idx = 1
+				SFX.play_cursor()
+				_update_fail_ui()
+			get_viewport().set_input_as_handled()
+			return
+		if event.is_action_pressed("confirm") or event.is_action_pressed("ui_accept"):
+			_fail_choice = _fail_idx
+			_fail_active = false
+			SFX.play_ok()
+			get_viewport().set_input_as_handled()
+			return
+		if event.is_action_pressed("cancel") or event.is_action_pressed("ui_cancel"):
+			_fail_choice = 1
+			_fail_active = false
+			SFX.play_cancel()
+			get_viewport().set_input_as_handled()
+			return
+		get_viewport().set_input_as_handled()
+		return
 	if _msg_wait > 0.0 and (event.is_action_pressed("confirm") or event.is_action_pressed("cancel")):
 		_msg_wait = 0.0
 		get_viewport().set_input_as_handled()
@@ -1399,6 +1560,9 @@ func _begin_battle() -> void:
 
 
 func _process(delta: float) -> void:
+	if _fail_active:
+		_fail_flash_t += delta
+		_update_fail_ui()
 	if _msg_wait > 0.0:
 		_msg_wait = maxf(0.0, _msg_wait - delta)
 	# Idle frames 0,1,2,1,0 like EasyRPG / RPG Maker 2003, a little faster (0.12 s each).
@@ -2661,6 +2825,158 @@ func _perform_party(actor: BattleActor, action: Dictionary) -> void:
 			await _do_item(actor, int(action.get("item_id", 0)), t)
 
 
+## Game-over sequence: hide the RPG Maker battle UI, scroll in the FAILED
+## banner, dim the screen and offer Continue? with a 20 second countdown.
+## Returns true when the player picks Yes (party revived, battle resumes).
+func _run_fail_sequence() -> bool:
+	state = State.END
+	_busy = false
+	_menu_mode = ""
+	_menu_items = []
+	_clear_msg()
+	_msg_panel.visible = false
+	_menu_panel.visible = false
+	_enemy_cursor.visible = false
+	_ally_cursor_idx = -1
+	_party_layer.visible = false
+	# "You Failed!" music plays while the FAILED text scrolls in and stays.
+	if _fail_music == null:
+		_fail_music = _make_fail_music(FAILED_MUSIC)
+	if _fail_music != null:
+		_fail_music.play()
+	if _fail_image != null and _fail_image.texture != null:
+		_fail_image.visible = true
+		_fail_image.modulate.a = 1.0
+		_fail_image.position = Vector2((STAGE_W - _fail_image.size.x) * 0.5, STAGE_H)
+		var target_y: float = (STAGE_H - _fail_image.size.y) * 0.5
+		var banner := create_tween()
+		banner.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		banner.tween_property(_fail_image, "position:y", target_y, 1.5)
+		await banner.finished
+	# Keep the FAILED text on screen until the music finishes.
+	if _fail_music != null:
+		var music_len: float = 0.0
+		if _fail_music.stream != null:
+			music_len = _fail_music.stream.get_length()
+		var waited: float = 0.0
+		while _fail_music.playing and waited < music_len + 0.5 and is_inside_tree():
+			await get_tree().process_frame
+			waited += get_process_delta_time()
+		_fail_music.stop()
+	# The FAILED text disappears before the Continue? prompt shows.
+	if _fail_image != null and _fail_image.visible:
+		var hide_banner := create_tween()
+		hide_banner.tween_property(_fail_image, "modulate:a", 0.0, 0.4)
+		await hide_banner.finished
+		_fail_image.visible = false
+		_fail_image.modulate.a = 1.0
+	if _fail_dim != null:
+		_fail_dim.visible = true
+		_fail_dim.modulate.a = 0.0
+		var dim := create_tween()
+		dim.tween_property(_fail_dim, "modulate:a", 1.0, 0.6)
+		await dim.finished
+	_fail_idx = 0
+	_fail_choice = -1
+	_fail_time = FAIL_SECONDS
+	_fail_flash_t = 0.0
+	_update_fail_ui()
+	_fail_panel.visible = true
+	# Continue? music plays while the prompt and countdown are shown.
+	if _continue_music == null:
+		_continue_music = _make_fail_music(CONTINUE_MUSIC)
+	if _continue_music != null:
+		_continue_music.play()
+	_fail_active = true
+	while _fail_active and _fail_time > 0.0 and is_inside_tree():
+		await get_tree().process_frame
+		_fail_time = maxf(0.0, _fail_time - get_process_delta_time())
+	_fail_active = false
+	if _continue_music != null:
+		_continue_music.stop()
+	var choice: int = _fail_choice
+	if choice < 0:
+		# Time ran out: No (game over).
+		choice = 1
+	_fail_panel.visible = false
+	if choice == 0:
+		var out := create_tween()
+		out.tween_property(_fail_dim, "modulate:a", 0.0, 0.4)
+		await out.finished
+		_fail_dim.visible = false
+		_revive_party_after_fail()
+		return true
+	# No: pop up the GAME OVER image and play the Game Over music.
+	if _gameover_image != null and _gameover_image.texture != null:
+		_gameover_image.visible = true
+		_gameover_image.modulate.a = 0.0
+		_gameover_image.pivot_offset = _gameover_image.size * 0.5
+		_gameover_image.scale = Vector2(0.5, 0.5)
+		var pop := create_tween()
+		pop.set_parallel(true)
+		pop.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		pop.tween_property(_gameover_image, "scale", Vector2(1, 1), 0.35)
+		pop.tween_property(_gameover_image, "modulate:a", 1.0, 0.2)
+		await pop.finished
+	if _fail_music == null:
+		_fail_music = _make_fail_music(GAME_OVER_MUSIC)
+	if _fail_music != null:
+		var go_stream = load(GAME_OVER_MUSIC)
+		if go_stream is AudioStream and _fail_music.stream != go_stream:
+			_fail_music.stop()
+			_fail_music.stream = go_stream
+		_fail_music.play()
+		# Keep the GAME OVER image up until the music finishes.
+		var go_len: float = 0.0
+		if _fail_music.stream != null:
+			go_len = _fail_music.stream.get_length()
+		var go_wait: float = 0.0
+		while _fail_music.playing and go_wait < go_len + 0.5 and is_inside_tree():
+			await get_tree().process_frame
+			go_wait += get_process_delta_time()
+		_fail_music.stop()
+	return false
+
+
+## Yes on Continue?: bring every party member back at full HP and resume.
+func _revive_party_after_fail() -> void:
+	for a in party:
+		a.alive = true
+		a.hp = a.max_hp
+		a.atb = 0.0
+		a.defending = false
+		if a.sprite != null:
+			a.sprite.visible = true
+			_set_actor_pose(a, 0)
+	_party_layer.visible = true
+	_refresh_party_ui()
+	if _music_player != null:
+		_music_player.play()
+	_battle_over = false
+	_busy = false
+	state = State.ATB
+
+
+## No on Continue?: game over. Go to the save menu, then back to the main menu.
+func _game_over_to_save_menu() -> void:
+	_clear_msg()
+	_msg_panel.visible = false
+	_menu_panel.visible = false
+	_enemy_cursor.visible = false
+	_party_layer.visible = false
+	# Do not resume the map battle after the game over.
+	PORT_EVENTS.pending_battle = {}
+	PORT_EVENTS.battle_resume = {}
+	SaveManager.save_menu_mode = "save"
+	_black_fade.visible = true
+	if _black_fade.modulate.a < 1.0:
+		var tw := create_tween()
+		tw.tween_property(_black_fade, "modulate:a", 1.0, 0.6)
+		await tw.finished
+	if is_inside_tree():
+		get_tree().change_scene_to_file("res://scenes/ui/save_menu.tscn")
+
+
 # ---------------------------------------------------------------------------
 # Battle end
 # ---------------------------------------------------------------------------
@@ -2705,9 +3021,11 @@ func _finish(result: String) -> void:
 			await _say("Got %s!" % item_name, 0.9)
 		await _sleep(0.4)
 	elif result == "lose":
-		SFX.play_buzzer()
-		await _say("Your party was defeated...", 1.0)
-		await _sleep(0.6)
+		var keep_going: bool = await _run_fail_sequence()
+		if keep_going:
+			return
+		await _game_over_to_save_menu()
+		return
 	_after_battle(result)
 
 
